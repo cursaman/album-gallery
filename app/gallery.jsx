@@ -8,6 +8,7 @@ const featuredIndexes = [0, 4, 20, 30, 40, 50, 60, 70, 80, 90, 98, 99];
 export default function Gallery({ photos }) {
   const [expanded, setExpanded] = useState(false);
   const [activeIndex, setActiveIndex] = useState(null);
+  const [isPlaying, setIsPlaying] = useState(false);
   const closeButtonRef = useRef(null);
   const previousFocusRef = useRef(null);
   const featuredPhotos = featuredIndexes.map(index => ({ photo: photos[index], index }));
@@ -16,6 +17,8 @@ export default function Gallery({ photos }) {
   const thirdChapter = photos.slice(40, 60).map((photo, position) => ({ photo, index: position + 40 }));
   const fourthChapter = photos.slice(60, 80).map((photo, position) => ({ photo, index: position + 60 }));
   const fifthChapter = photos.slice(80).map((photo, position) => ({ photo, index: position + 80 }));
+  const openPhoto = index => { setActiveIndex(index); setIsPlaying(true); };
+  const closePhoto = () => { setActiveIndex(null); setIsPlaying(false); };
 
   useEffect(() => {
     if (activeIndex === null) return;
@@ -24,7 +27,7 @@ export default function Gallery({ photos }) {
     document.body.style.overflow = 'hidden';
     closeButtonRef.current?.focus();
     const handleKeyDown = event => {
-      if (event.key === 'Escape') setActiveIndex(null);
+      if (event.key === 'Escape') closePhoto();
       if (event.key === 'ArrowRight') setActiveIndex(index => (index + 1) % photos.length);
       if (event.key === 'ArrowLeft') setActiveIndex(index => (index - 1 + photos.length) % photos.length);
       if (event.key === 'Tab') {
@@ -43,11 +46,19 @@ export default function Gallery({ photos }) {
     };
   }, [activeIndex === null, photos.length]);
 
+  useEffect(() => {
+    if (activeIndex === null || !isPlaying) return;
+    const timer = window.setInterval(() => {
+      if (document.visibilityState === 'visible') setActiveIndex(index => (index + 1) % photos.length);
+    }, 3000);
+    return () => window.clearInterval(timer);
+  }, [activeIndex === null, isPlaying, photos.length]);
+
   const activePhoto = activeIndex === null ? null : photos[activeIndex];
 
   const renderGrid = (items, className) => <div className={`grid ${className}`}>{items.map(({ photo: [file, title, description], index }) =>
     <figure key={file}>
-      <button className="photoButton" type="button" onClick={() => setActiveIndex(index)} aria-label={`${title} 크게 보기`}>
+      <button className="photoButton" type="button" onClick={() => openPhoto(index)} aria-label={`${title} 크게 보기`}>
         <Image src={`/images/${file}`} alt={description} width={1254} height={1254} sizes="(max-width: 560px) 90vw, (max-width: 800px) 45vw, 30vw" priority={index === 0} />
       </button>
       <figcaption><span>{String(index + 1).padStart(2, '0')}</span><div><strong>{title}</strong><p>{description}</p></div></figcaption>
@@ -66,11 +77,11 @@ export default function Gallery({ photos }) {
       <div className="chapterDivider"><span className="eyebrow">FINAL CHAPTER</span><h3>밤이 끝난 자리</h3><p>가장 어두운 장면에서 가장 밝은 바다까지.</p></div>
       {renderGrid(fifthChapter, 'gridExpanded')}
     </> : renderGrid(featuredPhotos, 'gridFeatured')}
-    <div className="galleryActions"><button type="button" onClick={() => setExpanded(value => !value)} aria-expanded={expanded}>{expanded ? '대표 사진만 보기' : '전체 100장 보기'}</button></div>
-    {activePhoto && <div className="lightbox" role="dialog" aria-modal="true" aria-label={`${activePhoto[1]} 사진 크게 보기`} onMouseDown={event => { if (event.target === event.currentTarget) setActiveIndex(null); }}>
-      <button ref={closeButtonRef} className="lightboxClose" type="button" onClick={() => setActiveIndex(null)} aria-label="사진 닫기">×</button>
+    <div className="galleryActions"><button type="button" onClick={() => setExpanded(value => !value)} aria-expanded={expanded}>{expanded ? '대표 사진만 보기' : '전체 100장 보기'}</button><button type="button" onClick={() => { setExpanded(true); openPhoto(0); }}>3초 슬라이드쇼 시작</button></div>
+    {activePhoto && <div className="lightbox" role="dialog" aria-modal="true" aria-label={`${activePhoto[1]} 사진 크게 보기`} onMouseDown={event => { if (event.target === event.currentTarget) closePhoto(); }}>
+      <button ref={closeButtonRef} className="lightboxClose" type="button" onClick={closePhoto} aria-label="사진 닫기">×</button>
       <button className="lightboxNav" type="button" onClick={() => setActiveIndex((activeIndex - 1 + photos.length) % photos.length)} aria-label="이전 사진">‹</button>
-      <div className="lightboxContent"><div className="lightboxImage"><Image src={`/images/${activePhoto[0]}`} alt={activePhoto[2]} fill sizes="(max-width: 700px) 100vw, 85vw" /></div><div className="lightboxCaption"><span>{String(activeIndex + 1).padStart(2, '0')} / {photos.length}</span><strong>{activePhoto[1]}</strong><p>{activePhoto[2]}</p></div></div>
+      <div className="lightboxContent"><div className="lightboxImage"><Image src={`/images/${activePhoto[0]}`} alt={activePhoto[2]} fill sizes="(max-width: 700px) 100vw, 85vw" /></div><div className="lightboxCaption"><span>{String(activeIndex + 1).padStart(2, '0')} / {photos.length}</span><strong>{activePhoto[1]}</strong><p>{activePhoto[2]}</p><button className="playToggle" type="button" onClick={() => setIsPlaying(value => !value)} aria-label={isPlaying ? '슬라이드쇼 일시정지' : '슬라이드쇼 재생'}>{isPlaying ? 'Ⅱ 일시정지' : '▶ 재생'} <small>3초 간격</small></button></div></div>
       <button className="lightboxNav" type="button" onClick={() => setActiveIndex((activeIndex + 1) % photos.length)} aria-label="다음 사진">›</button>
     </div>}
   </>;
