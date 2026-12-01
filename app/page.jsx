@@ -42,6 +42,26 @@ const photos = [
   ['38-album-photo.png', '항구의 아침', '고요한 테라스 너머로 아침 항구가 펼쳐집니다.'],
   ['39-album-photo.png', '비 갠 도시', '젖은 지붕 위로 연한 해가 떠오릅니다.'],
   ['40-album-photo.png', '수평선으로 난 길', '풀 사이의 작은 길이 빛나는 바다로 이어집니다.'],
+  ['41-album-photo.png', '별빛 관측소', '별이 가득한 하늘 아래 작은 관측소가 서 있습니다.'],
+  ['42-album-photo.png', '따뜻한 창', '젖은 계단 끝의 창 하나가 밤을 밝힙니다.'],
+  ['43-album-photo.png', '한밤의 운하', '가로등 불빛이 고요한 운하와 배 위에 길게 번집니다.'],
+  ['44-album-photo.png', '꺼져 가는 모닥불', '사람이 떠난 해변에 작은 불씨만 남았습니다.'],
+  ['45-album-photo.png', '비 내린 꽃가게', '문 닫은 꽃가게 앞에 빗물이 반짝입니다.'],
+  ['46-album-photo.png', '푸른 시간의 식당', '빈 길가의 식당 창만 따뜻하게 빛납니다.'],
+  ['47-album-photo.png', '숲속의 나무다리', '안개 낀 숲길을 작은 등불이 안내합니다.'],
+  ['48-album-photo.png', '밤의 음악', '창가에 놓인 음반과 헤드폰이 조용한 밤을 기다립니다.'],
+  ['49-album-photo.png', '바닷가 복도', '긴 복도 끝으로 새벽 바다의 빛이 스며듭니다.'],
+  ['50-album-photo.png', '비 오는 전차', '젖은 다리 위로 마지막 전차가 천천히 지나갑니다.'],
+  ['51-album-photo.png', '옥상 정원', '비가 그친 정원의 꽃 위로 하늘이 밝아집니다.'],
+  ['52-album-photo.png', '새벽의 작은 배', '안개 속 나무 부두에 배 한 척이 묶여 있습니다.'],
+  ['53-album-photo.png', '산길 전망대', '굽은 길 아래로 아침 안개와 먼 불빛이 보입니다.'],
+  ['54-album-photo.png', '빈 농구장', '젖은 코트가 첫 장밋빛 하늘을 비춥니다.'],
+  ['55-album-photo.png', '동틀 무렵 빵집', '작은 빵집의 불빛이 새벽 거리를 깨웁니다.'],
+  ['56-album-photo.png', '햇살 든 온실', '유리와 꽃잎 사이로 아침 햇살이 흘러듭니다.'],
+  ['57-album-photo.png', '아침의 항구', '잠잠한 항구에 배와 분홍빛 하늘이 나란히 섭니다.'],
+  ['58-album-photo.png', '은빛 풀길', '바다 위 작은 길을 따라 햇살이 번집니다.'],
+  ['59-album-photo.png', '절벽 위의 집', '해안 절벽의 작은 집 옆으로 해가 떠오릅니다.'],
+  ['60-album-photo.png', '아침 승강장', '비가 그친 빈 승강장에 금빛 햇살이 닿습니다.'],
 ];
 
 export default function Home() {
@@ -49,14 +69,14 @@ export default function Home() {
     <nav className="nav"><a className="brand" href="#top">AFTERGLOW</a><a href="#gallery">사진 보기</a></nav>
     <header id="top" className="hero">
       <Image className="heroImage" src="/images/01-moonlit-sea.png" alt="비 내리는 창 너머의 달빛 바다" fill priority sizes="100vw" />
-      <div className="heroContent"><span className="eyebrow">GENERATED VISUAL ALBUM</span><h1>AFTERGLOW</h1><p>밤이 지나고 남은 빛.<br />생성한 마흔 장의 이미지로 엮은 비주얼 앨범.</p><a className="button" href="#gallery">갤러리 보기</a></div>
-      <span className="heroCredit">01 / 40 &nbsp; 달빛 바다</span>
+      <div className="heroContent"><span className="eyebrow">GENERATED VISUAL ALBUM</span><h1>AFTERGLOW</h1><p>밤이 지나고 남은 빛.<br />생성한 예순 장의 이미지로 엮은 비주얼 앨범.</p><a className="button" href="#gallery">갤러리 보기</a></div>
+      <span className="heroCredit">01 / 60 &nbsp; 달빛 바다</span>
     </header>
     <section className="story" aria-labelledby="story-title">
       <div className="storyCopy">
-        <span className="eyebrow">A JOURNEY IN FORTY IMAGES</span>
+        <span className="eyebrow">A JOURNEY IN SIXTY IMAGES</span>
         <h2 id="story-title">밤의 끝에서<br /><em>빛을 만나다.</em></h2>
-        <p>비 내리는 창에서 시작해, 잠든 도시와 바다를 지나 첫 햇살에 닿습니다. 서로 다른 마흔 장면이 두 번의 밤과 아침으로 이어집니다.</p>
+        <p>비 내리는 창에서 시작해, 잠든 도시와 바다를 지나 첫 햇살에 닿습니다. 서로 다른 예순 장면이 세 번의 밤과 아침으로 이어집니다.</p>
         <div className="storyChapters"><span>밤</span><span>도시</span><span>새벽</span><span>빛</span></div>
       </div>
       <div className="storyVisual"><Image src="/images/16-album-photo.png" alt="차 뒷좌석의 꽃다발과 창밖의 저녁 도시" fill sizes="(max-width: 800px) 100vw, 50vw" /><span>밤이 남긴 장면들</span></div>
