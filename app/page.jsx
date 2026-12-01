@@ -32,6 +32,15 @@ export default function Home() {
       <div className="heroContent"><span className="eyebrow">GENERATED VISUAL ALBUM</span><h1>AFTERGLOW</h1><p>밤이 지나고 남은 빛.<br />생성한 스무 장의 이미지로 엮은 비주얼 앨범.</p><a className="button" href="#gallery">갤러리 보기</a></div>
       <span className="heroCredit">01 / 20 &nbsp; 달빛 바다</span>
     </header>
+    <section className="story" aria-labelledby="story-title">
+      <div className="storyCopy">
+        <span className="eyebrow">A JOURNEY IN TWENTY IMAGES</span>
+        <h2 id="story-title">밤의 끝에서<br /><em>빛을 만나다.</em></h2>
+        <p>비 내리는 창에서 시작해, 잠든 도시와 바다를 지나 첫 햇살에 닿습니다. 서로 다른 스무 장면이 하나의 긴 밤처럼 이어집니다.</p>
+        <div className="storyChapters"><span>밤</span><span>도시</span><span>새벽</span><span>빛</span></div>
+      </div>
+      <div className="storyVisual"><Image src="/images/16-album-photo.png" alt="차 뒷좌석의 꽃다발과 창밖의 저녁 도시" fill sizes="(max-width: 800px) 100vw, 50vw" /><span>밤이 남긴 장면들</span></div>
+    </section>
     <main id="gallery" className="gallery"><div className="sectionIntro"><span className="eyebrow">THE VISUALS</span><h2>밤에서 아침으로</h2><p>고요한 바다와 도시의 불빛, 그리고 다시 찾아온 아침.</p></div>
       <Gallery photos={photos} />
     </main>

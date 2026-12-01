@@ -41,8 +41,8 @@ export default function Gallery({ photos }) {
   const activePhoto = activeIndex === null ? null : photos[activeIndex];
 
   return <>
-    <div className="grid">{visiblePhotos.map(({ photo: [file, title, description], index }, position) =>
-      <figure className={position % 5 === 0 ? 'wide' : ''} key={file}>
+    <div className={`grid ${expanded ? 'gridExpanded' : 'gridFeatured'}`}>{visiblePhotos.map(({ photo: [file, title, description], index }, position) =>
+      <figure key={file}>
         <button className="photoButton" type="button" onClick={() => setActiveIndex(index)} aria-label={`${title} 크게 보기`}>
           <Image src={`/images/${file}`} alt={description} width={1254} height={1254} sizes="(max-width: 560px) 90vw, (max-width: 800px) 45vw, 30vw" priority={position === 0} />
         </button>
