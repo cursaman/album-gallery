@@ -3,7 +3,7 @@
 import Image from 'next/image';
 import { useEffect, useRef, useState } from 'react';
 
-const featuredIndexes = [0, 1, 2, 4, 8, 16, 20, 22, 30, 40, 50, 59];
+const featuredIndexes = [0, 4, 16, 20, 30, 39, 40, 50, 59, 60, 70, 79];
 
 export default function Gallery({ photos }) {
   const [expanded, setExpanded] = useState(false);
@@ -13,7 +13,8 @@ export default function Gallery({ photos }) {
   const featuredPhotos = featuredIndexes.map(index => ({ photo: photos[index], index }));
   const firstChapter = photos.slice(0, 20).map((photo, index) => ({ photo, index }));
   const secondChapter = photos.slice(20, 40).map((photo, position) => ({ photo, index: position + 20 }));
-  const thirdChapter = photos.slice(40).map((photo, position) => ({ photo, index: position + 40 }));
+  const thirdChapter = photos.slice(40, 60).map((photo, position) => ({ photo, index: position + 40 }));
+  const fourthChapter = photos.slice(60).map((photo, position) => ({ photo, index: position + 60 }));
 
   useEffect(() => {
     if (activeIndex === null) return;
@@ -59,8 +60,10 @@ export default function Gallery({ photos }) {
       {renderGrid(secondChapter, 'gridExpanded')}
       <div className="chapterDivider"><span className="eyebrow">CHAPTER THREE</span><h3>빛이 머무는 곳</h3><p>별빛이 사라지고 아침이 천천히 시작됩니다.</p></div>
       {renderGrid(thirdChapter, 'gridExpanded')}
+      <div className="chapterDivider"><span className="eyebrow">CHAPTER FOUR</span><h3>다시 찾아온 아침</h3><p>마지막 밤을 지나 또 하나의 햇살에 닿습니다.</p></div>
+      {renderGrid(fourthChapter, 'gridExpanded')}
     </> : renderGrid(featuredPhotos, 'gridFeatured')}
-    <div className="galleryActions"><button type="button" onClick={() => setExpanded(value => !value)} aria-expanded={expanded}>{expanded ? '대표 사진만 보기' : '전체 60장 보기'}</button></div>
+    <div className="galleryActions"><button type="button" onClick={() => setExpanded(value => !value)} aria-expanded={expanded}>{expanded ? '대표 사진만 보기' : '전체 80장 보기'}</button></div>
     {activePhoto && <div className="lightbox" role="dialog" aria-modal="true" aria-label={`${activePhoto[1]} 사진 크게 보기`} onMouseDown={event => { if (event.target === event.currentTarget) setActiveIndex(null); }}>
       <button ref={closeButtonRef} className="lightboxClose" type="button" onClick={() => setActiveIndex(null)} aria-label="사진 닫기">×</button>
       <button className="lightboxNav" type="button" onClick={() => setActiveIndex((activeIndex - 1 + photos.length) % photos.length)} aria-label="이전 사진">‹</button>

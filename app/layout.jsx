@@ -2,7 +2,7 @@ import './globals.css';
 
 export const metadata = {
   title: 'AFTERGLOW | Album Gallery',
-  description: '생성 이미지 60장으로 엮은 밤에서 아침까지의 비주얼 앨범',
+  description: '생성 이미지 80장으로 엮은 밤에서 아침까지의 비주얼 앨범',
 };
 
 export default function RootLayout({ children }) {
