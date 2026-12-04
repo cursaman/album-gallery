@@ -182,6 +182,26 @@ const photos = [
   ['178-album-photo.png', '꽃섬의 돌등대', '꽃 핀 작은 섬의 오래된 등대 뒤로 맑은 아침 바다가 펼쳐집니다.'],
   ['179-album-photo.png', '흰 꽃의 해안 들판', '걷힌 구름 아래 은빛 풀과 작은 흰 꽃들이 바람에 흔들립니다.'],
   ['180-album-photo.png', '황금빛 수평선', '꽃 핀 절벽 너머 고요한 바다 위로 온전한 아침 해가 솟습니다.'],
+  ['181-album-photo.png', '비 내리는 해안 정류장', '늦은 밤 빈 전차 정류장의 불빛이 젖은 만 위로 번집니다.'],
+  ['182-album-photo.png', '부두의 유리 온실', '달빛 아래 오래된 부두의 유리관에 덩굴과 물방울이 맺힙니다.'],
+  ['183-album-photo.png', '배 수리 작업실', '항구의 젖은 돌길로 열린 작업실 문틈의 등불이 흘러나옵니다.'],
+  ['184-album-photo.png', '옥상의 붉은 우산', '비가 그친 도시 옥상에 우산 하나와 먼 창빛이 남았습니다.'],
+  ['185-album-photo.png', '바다로 열린 터널', '산길의 어두운 터널 끝으로 보랏빛 해안이 보입니다.'],
+  ['186-album-photo.png', '한밤의 극장 로비', '비 맺힌 유리문 너머 오래된 극장의 빈 좌석이 보입니다.'],
+  ['187-album-photo.png', '물에 잠긴 들판의 배', '마지막 별 아래 작은 푸른 배가 고요한 물에 떠 있습니다.'],
+  ['188-album-photo.png', '골목 끝 꽃가게', '어두운 돌길 끝 작은 꽃가게의 창이 따뜻하게 빛납니다.'],
+  ['189-album-photo.png', '해안 철길 건널목', '젖은 자갈과 빈 철길 너머로 연보랏빛 새벽이 시작됩니다.'],
+  ['190-album-photo.png', '안개 숲 전망탑', '소나무 숲 위 작은 전망탑 창에 따뜻한 등불이 켜져 있습니다.'],
+  ['191-album-photo.png', '비 갠 항구 골목', '열린 덧문 사이 젖은 마을 길로 산호빛 해가 들어옵니다.'],
+  ['192-album-photo.png', '호숫가 보트 창고', '안개가 걷히는 호수 옆 작은 창고에 카누 한 척이 놓였습니다.'],
+  ['193-album-photo.png', '언덕의 고사리 온실', '이슬 맺힌 고사리 잎 사이로 첫 금빛 햇살이 비칩니다.'],
+  ['194-album-photo.png', '들꽃 옆 아침 승강장', '비어 있는 해안 승강장과 철길 너머 복숭아빛 하늘이 펼쳐집니다.'],
+  ['195-album-photo.png', '꽃 핀 과수원 테라스', '빈 나무 의자 너머 바다를 향해 꽃잎이 흩날립니다.'],
+  ['196-album-photo.png', '금빛 풀의 해안길', '작은 푸른 꽃과 키 큰 풀 사이로 고요한 만이 보입니다.'],
+  ['197-album-photo.png', '섬을 지나는 흰 돛', '맑은 아침 하늘 아래 돛단배가 반짝이는 물살을 가릅니다.'],
+  ['198-album-photo.png', '바다를 향한 화실', '열린 창에 바다가 담기고 빈 이젤 위로 햇살이 내려앉습니다.'],
+  ['199-album-photo.png', '흰 들꽃의 절벽', '걷힌 구름 아래 작은 흰 꽃과 푸른 바다가 빛납니다.'],
+  ['200-album-photo.png', '빛으로 남은 바다', '꽃 핀 곶 너머 황금빛 아침이 넓은 수평선에 퍼집니다.'],
 ];
 
 export default function Home() {
@@ -196,7 +216,7 @@ export default function Home() {
       <div className="storyCopy">
         <span className="eyebrow">A JOURNEY IN ONE HUNDRED IMAGES</span>
         <h2 id="story-title">밤의 끝에서<br /><em>빛을 만나다.</em></h2>
-        <p>비 내리는 창에서 시작해, 잠든 도시와 바다를 지나 첫 햇살에 닿습니다. 서로 다른 {photos.length}장면이 아홉 번의 밤과 아침으로 이어집니다.</p>
+        <p>비 내리는 창에서 시작해, 잠든 도시와 바다를 지나 첫 햇살에 닿습니다. 서로 다른 {photos.length}장면이 열 번의 밤과 아침으로 이어집니다.</p>
         <div className="storyChapters"><span>밤</span><span>도시</span><span>새벽</span><span>빛</span></div>
       </div>
       <div className="storyVisual"><Image src="/images/16-album-photo.png" alt="차 뒷좌석의 꽃다발과 창밖의 저녁 도시" fill sizes="(max-width: 800px) 100vw, 50vw" /><span>밤이 남긴 장면들</span></div>
@@ -205,7 +225,7 @@ export default function Home() {
       <Gallery photos={photos} />
     </main>
     <section className="ending" aria-label="비주얼 앨범의 마지막 장면">
-      <Image src="/images/180-album-photo.png" alt="꽃 핀 절벽 너머 황금빛 아침 해가 떠오른 바다" fill sizes="100vw" />
+      <Image src="/images/200-album-photo.png" alt="꽃 핀 곶 너머 황금빛 아침이 퍼지는 바다" fill sizes="100vw" />
       <div><span className="eyebrow">{photos.length} / {photos.length}</span><h2>밤은 끝나고,<br />빛은 남는다.</h2><p>AFTERGLOW · 생성 이미지로 만든 비주얼 앨범</p></div>
     </section>
     <footer><span>AFTERGLOW</span><span>생성 이미지로 만든 비주얼 앨범</span></footer>
