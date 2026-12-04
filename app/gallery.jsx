@@ -3,7 +3,7 @@
 import Image from 'next/image';
 import { useEffect, useRef, useState } from 'react';
 
-const featuredIndexes = [0, 4, 20, 30, 40, 50, 60, 70, 80, 90, 98, 99];
+const featuredIndexes = [0, 4, 20, 30, 40, 50, 60, 70, 80, 90, 100, 110, 118, 119];
 
 export default function Gallery({ photos }) {
   const [expanded, setExpanded] = useState(false);
@@ -16,7 +16,8 @@ export default function Gallery({ photos }) {
   const secondChapter = photos.slice(20, 40).map((photo, position) => ({ photo, index: position + 20 }));
   const thirdChapter = photos.slice(40, 60).map((photo, position) => ({ photo, index: position + 40 }));
   const fourthChapter = photos.slice(60, 80).map((photo, position) => ({ photo, index: position + 60 }));
-  const fifthChapter = photos.slice(80).map((photo, position) => ({ photo, index: position + 80 }));
+  const fifthChapter = photos.slice(80, 100).map((photo, position) => ({ photo, index: position + 80 }));
+  const sixthChapter = photos.slice(100).map((photo, position) => ({ photo, index: position + 100 }));
   const openPhoto = index => { setActiveIndex(index); setIsPlaying(true); };
   const closePhoto = () => { setActiveIndex(null); setIsPlaying(false); };
 
@@ -74,10 +75,12 @@ export default function Gallery({ photos }) {
       {renderGrid(thirdChapter, 'gridExpanded')}
       <div className="chapterDivider"><span className="eyebrow">CHAPTER FOUR</span><h3>다시 찾아온 아침</h3><p>마지막 밤을 지나 또 하나의 햇살에 닿습니다.</p></div>
       {renderGrid(fourthChapter, 'gridExpanded')}
-      <div className="chapterDivider"><span className="eyebrow">FINAL CHAPTER</span><h3>밤이 끝난 자리</h3><p>가장 어두운 장면에서 가장 밝은 바다까지.</p></div>
+      <div className="chapterDivider"><span className="eyebrow">CHAPTER FIVE</span><h3>밤이 끝난 자리</h3><p>가장 어두운 장면에서 가장 밝은 바다까지.</p></div>
       {renderGrid(fifthChapter, 'gridExpanded')}
+      <div className="chapterDivider"><span className="eyebrow">FINAL CHAPTER</span><h3>빛이 다시 시작되는 곳</h3><p>고요한 밤을 지나, 새로운 아침의 풍경으로.</p></div>
+      {renderGrid(sixthChapter, 'gridExpanded')}
     </> : renderGrid(featuredPhotos, 'gridFeatured')}
-    <div className="galleryActions"><button type="button" onClick={() => setExpanded(value => !value)} aria-expanded={expanded}>{expanded ? '대표 사진만 보기' : '전체 100장 보기'}</button><button type="button" onClick={() => { setExpanded(true); openPhoto(0); }}>3초 슬라이드쇼 시작</button></div>
+    <div className="galleryActions"><button type="button" onClick={() => setExpanded(value => !value)} aria-expanded={expanded}>{expanded ? '대표 사진만 보기' : `전체 ${photos.length}장 보기`}</button><button type="button" onClick={() => { setExpanded(true); openPhoto(0); }}>3초 슬라이드쇼 시작</button></div>
     {activePhoto && <div className="lightbox" role="dialog" aria-modal="true" aria-label={`${activePhoto[1]} 사진 크게 보기`} onMouseDown={event => { if (event.target === event.currentTarget) closePhoto(); }}>
       <button ref={closeButtonRef} className="lightboxClose" type="button" onClick={closePhoto} aria-label="사진 닫기">×</button>
       <button className="lightboxNav" type="button" onClick={() => setActiveIndex((activeIndex - 1 + photos.length) % photos.length)} aria-label="이전 사진">‹</button>

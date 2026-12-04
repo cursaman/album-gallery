@@ -102,6 +102,26 @@ const photos = [
   ['98-album-photo.png', '햇살의 작업실', '높은 창으로 들어온 빛이 빈 바닥에 긴 그림자를 놓습니다.'],
   ['99-album-photo.png', '꽃 언덕의 수평선', '들꽃과 은빛 풀이 밝은 바다를 향해 흔들립니다.'],
   ['100-album-photo.png', '마지막 빛', '구름이 열린 바다 위로 온전한 아침이 펼쳐집니다.'],
+  ['101-album-photo.png', '바닷가 온실의 밤', '빗방울 맺힌 유리 안에서 작은 등불과 식물이 어두운 바다를 마주합니다.'],
+  ['102-album-photo.png', '절벽의 정류장', '비가 그친 절벽 위 빈 정류장 아래로 저녁 바다가 펼쳐집니다.'],
+  ['103-album-photo.png', '해안 관측소', '별이 가득한 밤, 언덕 위 관측소의 창 하나가 빛납니다.'],
+  ['104-album-photo.png', '항구 뒷골목', '젖은 골목의 웅덩이에 산호빛 간판과 항구의 불빛이 비칩니다.'],
+  ['105-album-photo.png', '카페의 오래된 피아노', '문 닫은 바닷가 카페 창 너머로 피아노가 밤을 지킵니다.'],
+  ['106-album-photo.png', '안개 속 붉은 배', '가느다란 달 아래 붉은 배 한 척이 나무 부두에 묶여 있습니다.'],
+  ['107-album-photo.png', '꽃잎이 남은 시장', '비어 있는 밤시장 바닥에 꽃잎과 빗물이 반짝입니다.'],
+  ['108-album-photo.png', '옥상 영화관', '별이 흐려지는 하늘 아래 빈 의자들이 하얀 스크린을 바라봅니다.'],
+  ['109-album-photo.png', '항구로 내려가는 계단', '잠든 마을의 돌계단 끝에서 새벽 안개가 바다에 닿습니다.'],
+  ['110-album-photo.png', '운하 옆 자전거', '등불이 비치는 물가에 자전거 한 대가 조용히 서 있습니다.'],
+  ['111-album-photo.png', '유리역의 새벽', '푸른 새벽의 빈 승강장에 대합실의 따뜻한 불빛이 남았습니다.'],
+  ['112-album-photo.png', '섬의 작은 등대', '풀잎과 바다 안개 너머로 작은 등대가 동틀 녘을 맞습니다.'],
+  ['113-album-photo.png', '바닷가 서점', '문을 연 작은 서점 안으로 연보랏빛 아침이 들어옵니다.'],
+  ['114-album-photo.png', '햇살 닿은 온실', '이슬 맺힌 유리 온실과 정원길에 분홍빛 해가 비칩니다.'],
+  ['115-album-photo.png', '꽃길을 따라', '해안 절벽의 길과 들꽃 사이로 아침 안개가 걷힙니다.'],
+  ['116-album-photo.png', '비 갠 과수원', '빈 사다리와 나뭇가지 사이로 금빛 햇살이 스며듭니다.'],
+  ['117-album-photo.png', '첫 배의 갑판', '고요한 바다를 향한 빈 의자와 흰 난간에 아침빛이 번집니다.'],
+  ['118-album-photo.png', '바다를 그리는 방', '열린 창 앞의 미완성 캔버스에 긴 햇살과 그림자가 놓입니다.'],
+  ['119-album-photo.png', '은빛 풀 언덕', '작은 들꽃과 은빛 풀이 빛나는 만을 향해 흔들립니다.'],
+  ['120-album-photo.png', '새로운 수평선', '꽃 핀 절벽 너머 열린 구름 사이로 아침 바다가 펼쳐집니다.'],
 ];
 
 export default function Home() {
@@ -109,14 +129,14 @@ export default function Home() {
     <nav className="nav"><a className="brand" href="#top">AFTERGLOW</a><a href="#gallery">사진 보기</a></nav>
     <header id="top" className="hero">
       <Image className="heroImage" src="/images/01-moonlit-sea.png" alt="비 내리는 창 너머의 달빛 바다" fill priority sizes="100vw" />
-      <div className="heroContent"><span className="eyebrow">GENERATED VISUAL ALBUM</span><h1>AFTERGLOW</h1><p>밤이 지나고 남은 빛.<br />생성한 백 장의 이미지로 엮은 비주얼 앨범.</p><a className="button" href="#gallery">갤러리 보기</a></div>
-      <span className="heroCredit">01 / 100 &nbsp; 달빛 바다</span>
+      <div className="heroContent"><span className="eyebrow">GENERATED VISUAL ALBUM</span><h1>AFTERGLOW</h1><p>밤이 지나고 남은 빛.<br />생성한 120장의 이미지로 엮은 비주얼 앨범.</p><a className="button" href="#gallery">갤러리 보기</a></div>
+      <span className="heroCredit">01 / {photos.length} &nbsp; 달빛 바다</span>
     </header>
     <section className="story" aria-labelledby="story-title">
       <div className="storyCopy">
         <span className="eyebrow">A JOURNEY IN ONE HUNDRED IMAGES</span>
         <h2 id="story-title">밤의 끝에서<br /><em>빛을 만나다.</em></h2>
-        <p>비 내리는 창에서 시작해, 잠든 도시와 바다를 지나 첫 햇살에 닿습니다. 서로 다른 백 장면이 다섯 번의 밤과 아침으로 이어집니다.</p>
+        <p>비 내리는 창에서 시작해, 잠든 도시와 바다를 지나 첫 햇살에 닿습니다. 서로 다른 120장면이 여섯 번의 밤과 아침으로 이어집니다.</p>
         <div className="storyChapters"><span>밤</span><span>도시</span><span>새벽</span><span>빛</span></div>
       </div>
       <div className="storyVisual"><Image src="/images/16-album-photo.png" alt="차 뒷좌석의 꽃다발과 창밖의 저녁 도시" fill sizes="(max-width: 800px) 100vw, 50vw" /><span>밤이 남긴 장면들</span></div>
@@ -125,8 +145,8 @@ export default function Home() {
       <Gallery photos={photos} />
     </main>
     <section className="ending" aria-label="비주얼 앨범의 마지막 장면">
-      <Image src="/images/100-album-photo.png" alt="따뜻한 아침빛이 펼쳐진 고요한 바다" fill sizes="100vw" />
-      <div><span className="eyebrow">100 / 100</span><h2>밤은 끝나고,<br />빛은 남는다.</h2><p>AFTERGLOW · 생성 이미지로 만든 비주얼 앨범</p></div>
+      <Image src="/images/120-album-photo.png" alt="꽃 핀 절벽 너머 아침빛이 펼쳐진 바다" fill sizes="100vw" />
+      <div><span className="eyebrow">{photos.length} / {photos.length}</span><h2>밤은 끝나고,<br />빛은 남는다.</h2><p>AFTERGLOW · 생성 이미지로 만든 비주얼 앨범</p></div>
     </section>
     <footer><span>AFTERGLOW</span><span>생성 이미지로 만든 비주얼 앨범</span></footer>
   </>;
