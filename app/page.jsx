@@ -1,4 +1,5 @@
 import Gallery from './gallery';
+import Hero from './hero';
 import Image from 'next/image';
 
 const photos = [
@@ -207,14 +208,10 @@ const photos = [
 export default function Home() {
   return <>
     <nav className="nav"><a className="brand" href="#top">AFTERGLOW</a><a href="#gallery">사진 보기</a></nav>
-    <header id="top" className="hero">
-      <Image className="heroImage" src="/images/01-moonlit-sea.png" alt="비 내리는 창 너머의 달빛 바다" fill priority sizes="100vw" />
-      <div className="heroContent"><span className="eyebrow">GENERATED VISUAL ALBUM</span><h1>AFTERGLOW</h1><p>밤이 지나고 남은 빛.<br />생성한 {photos.length}장의 이미지로 엮은 비주얼 앨범.</p><a className="button" href="#gallery">갤러리 보기</a></div>
-      <span className="heroCredit">01 / {photos.length} &nbsp; 달빛 바다</span>
-    </header>
+    <Hero photoCount={photos.length} />
     <section className="story" aria-labelledby="story-title">
       <div className="storyCopy">
-        <span className="eyebrow">A JOURNEY IN ONE HUNDRED IMAGES</span>
+        <span className="eyebrow">A JOURNEY IN {photos.length} IMAGES</span>
         <h2 id="story-title">밤의 끝에서<br /><em>빛을 만나다.</em></h2>
         <p>비 내리는 창에서 시작해, 잠든 도시와 바다를 지나 첫 햇살에 닿습니다. 서로 다른 {photos.length}장면이 열 번의 밤과 아침으로 이어집니다.</p>
         <div className="storyChapters"><span>밤</span><span>도시</span><span>새벽</span><span>빛</span></div>
