@@ -2,6 +2,7 @@ import Gallery from './gallery';
 import Hero from './hero';
 import { EndingVisual, StoryVisual } from './random-visual';
 import { extraPhotos } from './photos-extra';
+import { morePhotos } from './photos-more';
 
 const photos = [
   ['01-moonlit-sea.png', '달빛 바다', '빗방울 맺힌 창 너머로 달빛이 바다에 번집니다.'],
@@ -205,6 +206,7 @@ const photos = [
   ['199-album-photo.png', '흰 들꽃의 절벽', '걷힌 구름 아래 작은 흰 꽃과 푸른 바다가 빛납니다.'],
   ['200-album-photo.png', '빛으로 남은 바다', '꽃 핀 곶 너머 황금빛 아침이 넓은 수평선에 퍼집니다.'],
   ...extraPhotos,
+  ...morePhotos,
 ];
 
 export default function Home() {
