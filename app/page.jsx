@@ -8,6 +8,7 @@ import { photos600 } from './photos-600';
 import { photos700 } from './photos-700';
 import { photos1000 } from './photos-1000';
 import { photos1100 } from './photos-1100';
+import { photos1200 } from './photos-1200';
 
 const photos = [
   ['01-moonlit-sea.png', '달빛 바다', '빗방울 맺힌 창 너머로 달빛이 바다에 번집니다.'],
@@ -217,6 +218,7 @@ const photos = [
   ...photos700,
   ...photos1000,
   ...photos1100,
+  ...photos1200,
 ];
 
 export default function Home() {
